@@ -1,11 +1,11 @@
-using EcommerceMAUI.Helpers.ExtensionMethods;
+﻿using EcommerceMAUI.Helpers.ExtensionMethods;
 using EcommerceMAUI.Helpers;
 using System.Globalization;
 
 namespace EcommerceMAUI.Controls;
 
 
-public partial class CreditCardView : Frame
+public partial class CreditCardView : Border
 {
     public static readonly BindableProperty CardNumberProperty
         = BindableProperty.Create(nameof(CardNumber),

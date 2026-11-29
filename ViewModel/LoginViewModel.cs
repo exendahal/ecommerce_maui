@@ -51,12 +51,12 @@ namespace EcommerceMAUI.ViewModel
 
         private async void SignUp()
         {
-           await Application.Current.MainPage.Navigation.PushModalAsync(new RegisterView());
+           await App.NavigateAsync(n => n.PushModalAsync(new RegisterView()));
         }
 
         private async void Login()
         {           
-            Application.Current.MainPage = new AppShell();
+            App.RootPage = new AppShell();
             await ToastHelper.ShowToast("Welcome");
 
         }

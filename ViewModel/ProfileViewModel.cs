@@ -56,13 +56,13 @@ namespace EcommerceMAUI.ViewModel
             {
                 if (item.TargetType == typeof(LoginView))
                 {
-                    var response = await App.Current.MainPage.DisplayAlert("Logout", "Do you want to logout?", "Yes", "No");
+                    var response = await App.ConfirmAsync("Logout", "Do you want to logout?", "Yes", "No");
                     if (response)
-                        App.Current.MainPage = new LoginView();
+                        App.RootPage = new LoginView();
                 }
                 else
                 {
-                    await Application.Current.MainPage.Navigation.PushAsync(((Page)Activator.CreateInstance(item.TargetType)));
+                    await App.NavigateAsync(n => n.PushAsync(((Page)Activator.CreateInstance(item.TargetType))));
                 }
             }
             

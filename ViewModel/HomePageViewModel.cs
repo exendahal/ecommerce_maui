@@ -1,5 +1,4 @@
-﻿using Camera.MAUI.ZXingHelper;
-using EcommerceMAUI.Model;
+﻿using EcommerceMAUI.Model;
 using EcommerceMAUI.Views;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
@@ -79,48 +78,38 @@ namespace EcommerceMAUI.ViewModel
 
         private async void SelectBrand(ProductListModel product)
         {
-            await Application.Current.MainPage.Navigation.PushAsync(new BrandDetailView());
+            await App.NavigateAsync(n => n.PushAsync(new BrandDetailView()));
         }
         private async void SelectProduct(ProductListModel product)
         {
-            await Application.Current.MainPage.Navigation.PushModalAsync(new ProductDetailsView());
+            await App.NavigateAsync(n => n.PushModalAsync(new ProductDetailsView()));
         }
 
         private async void SelectCategory(CategoriesModel category)
         {
-            await Application.Current.MainPage.Navigation.PushModalAsync(new CategoryDetailView(category));
+            await App.NavigateAsync(n => n.PushModalAsync(new CategoryDetailView(category)));
         }
         private async void SelectRecommend(object product)
         {
-            await Application.Current.MainPage.Navigation.PushAsync(new AllProductView());
+            await App.NavigateAsync(n => n.PushAsync(new AllProductView()));
         }
         private async void OpenCamera()
         {
-            var response = await App.Current.MainPage.DisplayAlert("Scan QR", "Do you want to open camera?", "Yes", "No");
+            var response = await App.ConfirmAsync("Scan QR", "Do you want to open camera?", "Yes", "No");
             if (response)
             {
                 PermissionStatus status = await Permissions.RequestAsync<Permissions.Camera>();
                 if (status == PermissionStatus.Granted)
                 {
-                    await Application.Current.MainPage.Navigation.PushModalAsync(new ScanCameraView());
+                    await App.NavigateAsync(n => n.PushModalAsync(new ScanCameraView()));
                 }
                 else
                 {
-                    await App.Current.MainPage.DisplayAlert("Permission Denied", "Camera access is required but not granted. Please enable camera permissions in your device settings.", "OK");
+                    await App.AlertAsync("Permission Denied", "Camera access is required but not granted. Please enable camera permissions in your device settings.", "OK");
 
                 }
 
             }
-        }
-
-        private void CameraViewBarcodeDetected(object sender, BarcodeEventArgs args)
-        {
-           
-        }
-
-        private void CameraViewCamerasLoaded(object sender, EventArgs e)
-        {
-           
         }
     }
 }

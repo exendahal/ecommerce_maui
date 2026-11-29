@@ -102,7 +102,7 @@ namespace EcommerceMAUI.ViewModel
         }
         private async void GoBack(object obj)
         {
-            await Application.Current.MainPage.Navigation.PopModalAsync();
+            await App.NavigateAsync(n => n.PopModalAsync());
         }
 
         private void FavItem(Color obj)

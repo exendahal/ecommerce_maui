@@ -42,7 +42,7 @@ namespace EcommerceMAUI.ViewModel
         }
         private async void SelectProduct(ProductListModel obj)
         {
-            await Application.Current.MainPage.Navigation.PushModalAsync(new ProductDetailsView());
+            await App.NavigateAsync(n => n.PushModalAsync(new ProductDetailsView()));
         }
 
         private void SelectMenu(TabPageModel obj)

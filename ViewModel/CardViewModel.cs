@@ -47,7 +47,7 @@ namespace EcommerceMAUI.ViewModel
         }
         private async void AddNewCard()
         {
-            await Application.Current.MainPage.Navigation.PushAsync(new AddNewCardView());
+            await App.NavigateAsync(n => n.PushAsync(new AddNewCardView()));
         }
 
     }

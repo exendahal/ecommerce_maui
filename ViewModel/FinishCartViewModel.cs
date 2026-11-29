@@ -73,13 +73,13 @@ namespace EcommerceMAUI.ViewModel
         }
         private async void FinishOrder()
         {            
-            await Application.Current.MainPage.Navigation.PopToRootAsync();
+            await App.NavigateAsync(n => n.PopToRootAsync());
             await Shell.Current.GoToAsync("///HomePageView");
             await ToastHelper.ShowToast("Order Complete");
         }
         private async void GoBack(object obj)
         {
-            await Application.Current.MainPage.Navigation.PopAsync();
+            await App.NavigateAsync(n => n.PopAsync());
         }
     }
 }

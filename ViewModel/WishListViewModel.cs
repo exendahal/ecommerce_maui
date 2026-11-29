@@ -31,7 +31,7 @@ namespace EcommerceMAUI.ViewModel
         {
             if (model.IsAvailable)
             {
-                await Application.Current.MainPage.Navigation.PushModalAsync(new ProductDetailsView());
+                await App.NavigateAsync(n => n.PushModalAsync(new ProductDetailsView()));
             }
         }
 
