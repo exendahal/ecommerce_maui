@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="EcommerceMAUI.Views.HomePageView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -84,20 +84,12 @@
                             TextColor="Black"
                             VerticalOptions="EndAndExpand" />
 
-                        <CollectionView
+                        <FlexLayout
                             Margin="0,6"
-                            ItemsSource="{Binding Categories}"
-                            SelectionMode="Single"
-                            VerticalScrollBarVisibility="Never">
-                            <CollectionView.ItemsLayout>
-                                <GridItemsLayout
-                                    HorizontalItemSpacing="12"
-                                    Orientation="Vertical"
-                                    Span="5"
-                                    VerticalItemSpacing="0" />
-                            </CollectionView.ItemsLayout>
-
-                            <CollectionView.ItemTemplate>
+                            BindableLayout.ItemsSource="{Binding Categories}"
+                            JustifyContent="SpaceBetween"
+                            Wrap="Wrap">
+                            <BindableLayout.ItemTemplate>
                                 <DataTemplate>
                                     <StackLayout Spacing="0">
                                         <Border
@@ -133,8 +125,8 @@
                                         </StackLayout.GestureRecognizers>
                                     </StackLayout>
                                 </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
 
                         <StackLayout
                             Margin="0,12"
@@ -159,13 +151,12 @@
                                 VerticalOptions="Center" />
                         </StackLayout>
 
-                        <CollectionView Margin="0,12" ItemsSource="{Binding BestSellingProducts}">
-
-                            <CollectionView.ItemsLayout>
-                                <LinearItemsLayout ItemSpacing="12" Orientation="Horizontal" />
-                            </CollectionView.ItemsLayout>
-
-                            <CollectionView.ItemTemplate>
+                        <ScrollView
+                            Margin="0,12"
+                            HorizontalScrollBarVisibility="Never"
+                            Orientation="Horizontal">
+                            <HorizontalStackLayout BindableLayout.ItemsSource="{Binding BestSellingProducts}" Spacing="12">
+                            <BindableLayout.ItemTemplate>
                                 <DataTemplate>
                                     <StackLayout
                                         Margin="0"
@@ -210,8 +201,9 @@
                                         </StackLayout.GestureRecognizers>
                                     </StackLayout>
                                 </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
+                            </BindableLayout.ItemTemplate>
+                            </HorizontalStackLayout>
+                        </ScrollView>
 
                         <Label
                             Margin="0,12"
@@ -223,11 +215,12 @@
                             TextColor="Black"
                             VerticalOptions="EndAndExpand" />
 
-                        <CollectionView Margin="0,10" ItemsSource="{Binding FeaturedBrands}">
-                            <CollectionView.ItemsLayout>
-                                <LinearItemsLayout ItemSpacing="12" Orientation="Horizontal" />
-                            </CollectionView.ItemsLayout>
-                            <CollectionView.ItemTemplate>
+                        <ScrollView
+                            Margin="0,10"
+                            HorizontalScrollBarVisibility="Never"
+                            Orientation="Horizontal">
+                            <HorizontalStackLayout BindableLayout.ItemsSource="{Binding FeaturedBrands}" Spacing="12">
+                            <BindableLayout.ItemTemplate>
                                 <DataTemplate>
                                     <StackLayout>
                                         <Border
@@ -238,12 +231,11 @@
                                             StrokeShape="RoundRectangle 6"
                                             VerticalOptions="FillAndExpand">
                                             <StackLayout Orientation="Horizontal">
-                                                <Frame
+                                                <Border
                                                     Padding="0"
-                                                    CornerRadius="20"
-                                                    HasShadow="False"
+                                                    StrokeShape="RoundRectangle 20"
+                                                    StrokeThickness="0"
                                                     HeightRequest="40"
-                                                    Opacity="10"
                                                     WidthRequest="40">
                                                     <Image
                                                         Aspect="AspectFit"
@@ -252,7 +244,7 @@
                                                         Source="{Binding ImageUrl}"
                                                         VerticalOptions="CenterAndExpand"
                                                         WidthRequest="40" />
-                                                </Frame>
+                                                </Border>
                                                 <StackLayout Margin="6,0">
                                                     <Label
                                                         FontAttributes="Bold"
@@ -273,8 +265,9 @@
                                         </Border>
                                     </StackLayout>
                                 </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
+                            </BindableLayout.ItemTemplate>
+                            </HorizontalStackLayout>
+                        </ScrollView>
 
                         <StackLayout
                             Margin="0,12"
@@ -297,18 +290,16 @@
                                 TextColor="Black"
                                 VerticalOptions="Center" />
                         </StackLayout>
-                        <CollectionView Margin="12" ItemsSource="{Binding BestSellingProducts}">
-                            <CollectionView.ItemsLayout>
-                                <GridItemsLayout
-                                    HorizontalItemSpacing="12"
-                                    Orientation="Vertical"
-                                    Span="2"
-                                    VerticalItemSpacing="12" />
-                            </CollectionView.ItemsLayout>
-                            <CollectionView.ItemTemplate>
+                        <FlexLayout
+                            Margin="6,12"
+                            BindableLayout.ItemsSource="{Binding BestSellingProducts}"
+                            JustifyContent="Start"
+                            Wrap="Wrap">
+                            <BindableLayout.ItemTemplate>
                                 <DataTemplate>
                                     <StackLayout
-                                        Margin="0"
+                                        Padding="6,0,6,12"
+                                        FlexLayout.Basis="50%"
                                         Background="White"
                                         HorizontalOptions="FillAndExpand">
                                         <Border
@@ -346,8 +337,8 @@
                                         </StackLayout.GestureRecognizers>
                                     </StackLayout>
                                 </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
                     </StackLayout>
                 </ScrollView>
             </Grid>
