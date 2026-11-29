@@ -1,5 +1,5 @@
 ﻿
-using Camera.MAUI;
+using ZXing.Net.Maui.Controls;
 using CommunityToolkit.Maui;
 
 namespace EcommerceMAUI;
@@ -12,7 +12,7 @@ public static class MauiProgram
         builder
             .UseMauiApp<App>()
             .UseMauiCommunityToolkit()
-             .UseMauiCameraView()
+            .UseBarcodeReader()
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

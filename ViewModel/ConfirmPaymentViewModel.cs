@@ -63,7 +63,7 @@ namespace EcommerceMAUI.ViewModel
         }
         private async void ConfirmPayment()
         {
-            await Application.Current.MainPage.Navigation.PushAsync(new FinishCartView(_Products, _DeliveryType, _PrimaryAddress, _SelectedCard));
+            await App.NavigateAsync(n => n.PushAsync(new FinishCartView(_Products, _DeliveryType, _PrimaryAddress, _SelectedCard)));
         }
         private void SelectPayment(CardInfoModel selectedCard)
         {
@@ -82,7 +82,7 @@ namespace EcommerceMAUI.ViewModel
         }
         private async void GoBack(object obj)
         {
-            await Application.Current.MainPage.Navigation.PopAsync();
+            await App.NavigateAsync(n => n.PopAsync());
         }
     }
 }

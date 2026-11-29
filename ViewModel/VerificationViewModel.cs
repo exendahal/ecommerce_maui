@@ -21,7 +21,7 @@ namespace EcommerceMAUI.ViewModel
         {
             if (Pin != null && Pin.Length == 6) 
             {
-                App.Current.MainPage = new AppShell();
+                App.RootPage = new AppShell();
                 await ToastHelper.ShowToast("Welcome");
             }           
         }

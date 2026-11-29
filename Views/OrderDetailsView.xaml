@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="EcommerceMAUI.Views.OrderDetailsView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -38,14 +38,12 @@
                                         HorizontalOptions="StartAndExpand"
                                         Text="{Binding Price}"
                                         TextColor="{StaticResource Primary}" />
-                                    <Frame
+                                    <Border
                                         Margin="0,16"
                                         Padding="0"
                                         BackgroundColor="{StaticResource Primary}"
-                                        BorderColor="Transparent"
-                                        CornerRadius="2"
-                                        HasShadow="False"
-                                        IsClippedToBounds="True">
+                                        StrokeShape="RoundRectangle 2"
+                                        StrokeThickness="0">
                                         <Label
                                             Margin="12,10,12,10"
                                             FontSize="14"
@@ -54,10 +52,10 @@
                                             TextColor="White"
                                             VerticalOptions="CenterAndExpand"
                                             VerticalTextAlignment="Center" />
-                                        <Frame.GestureRecognizers>
+                                        <Border.GestureRecognizers>
                                             <TapGestureRecognizer Command="{Binding Source={x:Reference OrderDetails}, Path=BindingContext.SelectOrderCommand}" CommandParameter="{Binding .}" />
-                                        </Frame.GestureRecognizers>
-                                    </Frame>
+                                        </Border.GestureRecognizers>
+                                    </Border>
                                 </StackLayout>
 
                                 <Grid

@@ -73,11 +73,11 @@ namespace EcommerceMAUI.ViewModel
 
         private async void GoBack()
         {
-            await Application.Current.MainPage.Navigation.PopModalAsync();
+            await App.NavigateAsync(n => n.PopModalAsync());
         }
         private async void SelectProduct(ProductListModel product)
         {
-            await Application.Current.MainPage.Navigation.PushModalAsync(new ProductDetailsView());
+            await App.NavigateAsync(n => n.PushModalAsync(new ProductDetailsView()));
         }
 
     }

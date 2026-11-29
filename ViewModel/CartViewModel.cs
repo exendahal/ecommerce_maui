@@ -73,7 +73,7 @@ namespace EcommerceMAUI.ViewModel
         }
         private async void Checkout()
         {
-            await Application.Current.MainPage.Navigation.PushAsync(new CartCalculation(Products));
+            await App.NavigateAsync(n => n.PushAsync(new CartCalculation(Products)));
         }
     }
 }

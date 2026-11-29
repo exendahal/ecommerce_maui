@@ -72,12 +72,12 @@ namespace EcommerceMAUI.ViewModel
 
         private async void SaveCard()
         {
-            await Application.Current.MainPage.Navigation.PopAsync();
+            await App.NavigateAsync(n => n.PopAsync());
             await ToastHelper.ShowToast("Add card added.");
         }
         private async void GoBack()
         {
-            await Application.Current.MainPage.Navigation.PopAsync();
+            await App.NavigateAsync(n => n.PopAsync());
         }
 
     }

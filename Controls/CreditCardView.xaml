@@ -1,17 +1,18 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<Frame
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Border
     x:Class="EcommerceMAUI.Controls.CreditCardView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Name="CreditCardViewFrame"
     Padding="20"
     BackgroundColor="{StaticResource Default}"
-    CornerRadius="8"
+    StrokeShape="RoundRectangle 8"
+    StrokeThickness="0"
     HorizontalOptions="Center"
     MinimumWidthRequest="360"
     VerticalOptions="Start">
 
-    <Frame.Resources>
+    <Border.Resources>
         <Style x:Key="HeaderLabelStyle" TargetType="Label">
             <Setter Property="LineBreakMode" Value="TailTruncation" />
             <Setter Property="FontSize" Value="12" />
@@ -28,7 +29,7 @@
             <Setter Property="TextColor" Value="#FFFFFF" />
             <Setter Property="HorizontalOptions" Value="EndAndExpand" />
         </Style>
-    </Frame.Resources>
+    </Border.Resources>
 
     <Grid
         ColumnDefinitions="*,*"
@@ -83,4 +84,4 @@
             Style="{StaticResource InfoLabelStyle}" />
 
     </Grid>
-</Frame>
+</Border>

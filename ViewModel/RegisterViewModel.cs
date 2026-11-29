@@ -35,12 +35,12 @@ namespace EcommerceMAUI.ViewModel
 
         private async void SignUp(object obj)
         {
-            await Application.Current.MainPage.Navigation.PushModalAsync(new VerificationView());
+            await App.NavigateAsync(n => n.PushModalAsync(new VerificationView()));
         }
 
         private void Login(object obj)
         {
-            App.Current.MainPage = new LoginView();
+            App.RootPage = new LoginView();
         }
     }
 }

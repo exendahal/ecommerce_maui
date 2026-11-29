@@ -1,36 +1,31 @@
+using ZXing.Net.Maui;
+
 namespace EcommerceMAUI.Views;
 
 public partial class ScanCameraView : ContentPage
 {
-	public ScanCameraView()
-	{
-		InitializeComponent();
-	}
-    private void CameraViewCamerasLoaded(object sender, EventArgs e)
+    public ScanCameraView()
     {
-        if (cameraView.Cameras.Count > 0)
-        {
-            cameraView.Camera = cameraView.Cameras.First();
-            MainThread.BeginInvokeOnMainThread(async () =>
-            {
-                await cameraView.StopCameraAsync();
-                await cameraView.StartCameraAsync();
-            });
-        }
+        InitializeComponent();
+        cameraView.Options = new BarcodeReaderOptions { Formats = BarcodeFormats.TwoDimensional, AutoRotate = true };
     }
 
-    private void CameraViewBarcodeDetected(object sender, Camera.MAUI.ZXingHelper.BarcodeEventArgs args)
+    private void CameraViewBarcodesDetected(object sender, BarcodeDetectionEventArgs e)
     {
-        MainThread.BeginInvokeOnMainThread(async () =>
-        {
-            await cameraView.StopCameraAsync();
-            await Navigation.PopModalAsync();
-        });
+        MainThread.BeginInvokeOnMainThread(() => _ = CloseAsync());
     }
 
-    private async void CloseCamera(object sender, EventArgs e)
+    private void CloseCamera(object sender, EventArgs e) => _ = CloseAsync();
+
+    private async Task CloseAsync()
     {
-        await cameraView.StopCameraAsync();
-        Navigation.PopModalAsync();
+        cameraView.IsDetecting = false;
+        await App.NavigateAsync(n => n.PopModalAsync());
+    }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        cameraView.Handler?.DisconnectHandler();
     }
 }

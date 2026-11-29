@@ -74,11 +74,11 @@ namespace EcommerceMAUI.ViewModel
         }
         private async void ConfirmDeliverType()
         {
-            await Application.Current.MainPage.Navigation.PushAsync(new ConfirmAddressView(Products, deliveryType));
+            await App.NavigateAsync(n => n.PushAsync(new ConfirmAddressView(Products, deliveryType)));
         }
         private async void GoBack(object obj)
         {
-            await Application.Current.MainPage.Navigation.PopAsync();
+            await App.NavigateAsync(n => n.PopAsync());
         }
 
     }

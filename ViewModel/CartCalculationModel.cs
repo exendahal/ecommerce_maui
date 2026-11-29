@@ -42,7 +42,7 @@ namespace EcommerceMAUI.ViewModel
 
         private async void Checkout()
         {
-            await Application.Current.MainPage.Navigation.PushAsync(new DeliveryTypeView(Products));
+            await App.NavigateAsync(n => n.PushAsync(new DeliveryTypeView(Products)));
         }
         private void ApplyVoucher(string vaucher)
         {
@@ -51,7 +51,7 @@ namespace EcommerceMAUI.ViewModel
 
         private async void GoBack(object obj)
         {
-            await Application.Current.MainPage.Navigation.PopAsync();
+            await App.NavigateAsync(n => n.PopAsync());
         }
     }
 }

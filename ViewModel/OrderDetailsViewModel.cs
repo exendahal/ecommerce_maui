@@ -35,11 +35,11 @@ namespace EcommerceMAUI.ViewModel
         }
         private async void TrackCommand(object obj)
         {
-            await Application.Current.MainPage.Navigation.PushAsync(new TrackOrderView((Track)obj));
+            await App.NavigateAsync(n => n.PushAsync(new TrackOrderView((Track)obj)));
         }
         private async void GoBack(object obj)
         {
-            await Application.Current.MainPage.Navigation.PopModalAsync();
+            await App.NavigateAsync(n => n.PopModalAsync());
         }
         async Task PopulateDataAsync()
         {
